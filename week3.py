@@ -140,71 +140,134 @@
     
 # print(health_check(39, True))
 
-def assistant(user_inputs):
-    user_inputs = user_inputs.lower()
+# def assistant(user_inputs):
+#     user_inputs = user_inputs.lower()
 
-    if "hello" in user_inputs:
-        return "hi dear"
-    elif "weather" in user_inputs:
-        return "its raining"
-    elif "Time" in user_inputs:
-        return "9:35"
-    elif "bye" in user_inputs:
-        return "byebye!"
+#     if "hello" in user_inputs:
+#         return "hi dear"
+#     elif "weather" in user_inputs:
+#         return "its raining"
+#     elif "Time" in user_inputs:
+#         return "9:35"
+#     elif "bye" in user_inputs:
+#         return "byebye!"
+#     else:
+#         return "sorry you dont have a answer"
+
+# while True:
+#     text = input("you:")
+#     if text.lower() == "quit":
+#         break
+#     print("assistant", assistant(text))
+
+
+# def check_adoption_ready(species, age_month, vaccinated):
+#     if species not in ["dog", "cat"]:
+#         return "unsupported" 
+#     elif not vaccinated:
+#         return "not ready"
+#     elif age_month >= 2:
+#         return "Ready for adoption"
+#     else:
+#         return "not ready"
+    
+# dog_list = []
+# cat_list = []
+# waiting_for_vaccinantion = 0
+
+# while True:
+#     species_input = input("Enter animal species (dog/cat, or 'done' to stop):").strip().lower()
+
+#     if species_input == "done":
+#         break
+    
+#     name = input("enter animals name").strip()
+#     age_input = int(input("enter age in months"))
+#     vaccinated_input = input("is this animal vaccinated? yes/no: ").strip()
+
+
+#     is_vaccinated = vaccinated_input == "yes"
+
+#     result = check_adoption_ready(species_input, age_input, is_vaccinated)
+
+#     if result == "Ready for adoption":
+#         if species_input == "dog":
+#             dog_list.append(name)
+#         elif species_input == "cat":
+#             cat_list.append(name)
+#         print(name + ": ready for adoption")
+#     elif result == "not ready: needs vaccination":
+#         waiting_for_vaccinantion +=1
+#         print(name + ":not ready, needs vacciantion" )
+#     else:
+#         print(name + "+ unsupported species, not added list")
+
+#     print()
+
+#     print("Dog list", dog_list)
+#     print("cat lists", cat_list)
+#     print("animals waitin for vaccinantion", waiting_for_vaccinantion)
+
+
+def check_borrowing(overdue_books, status):
+    if overdue_books:
+        return "not allowed: overdue books"
+    elif status == "suspended":
+        return "not allowed: suspended account"
+    elif status == "active":
+        return "borrowing allowed"
     else:
-        return "sorry you dont have a answer"
+        return "unsupported status"
+
+
+allowed_students = []
+overdue_count = 0
+suspended_count = 0
+successful_students = 0
 
 while True:
-    text = input("you:")
-    if text.lower() == "quit":
+    name = input("Enter student name (or 'exit' to stop):").strip()
+
+    if name.lower() == "exit":
         break
-    print("assistant", assistant(text))
 
+    overdue_input = input("do you have overdue books? yes/no: ").strip().lower()
+    status_input = input("enter borrower status (active/suspended): ").strip().lower()
 
-def check_adoption_ready(species, age_month, vaccinated):
-    if species not in ["dog", "cat"]:
-        return "unsupported" 
-    elif not vaccinated:
-        return "not ready"
-    elif age_month >= 2:
-        return "Ready for adoption"
+    has_overdue = overdue_input == "yes"
+
+    result = check_borrowing(has_overdue, status_input)
+
+    if result == "borrowing allowed":
+        num_books = int(input("how many books do you want to borrow? "))
+
+        if num_books <= 0:
+            print(name + ": no books requested, nothing borrowed")
+        else:
+            if num_books > 3:
+                print(name + ": you asked for too many, only 3 allowed")
+                num_books = 3
+
+            allowed_students.append(name)
+            successful_students += 1
+            print(name + ": borrowing allowed for " + str(num_books) + " book(s)")
+
+    elif result == "not allowed: overdue books":
+        overdue_count += 1
+        print(name + ": not allowed, has overdue books")
+
+    elif result == "not allowed: suspended account":
+        suspended_count += 1
+        print(name + ": not allowed, account suspended")
+
     else:
-        return "not ready"
-    
-dog_list = []
-cat_list = []
-waiting_for_vaccinantion = 0
-
-while True:
-    species_input = input("Enter animal species (dog/cat, or 'done' to stop):").strip().lower()
-
-    if species_input == "done":
-        break
-    
-    name = input("enter animals name").strip()
-    age_input = int(input("enter age in months"))
-    vaccinated_input = input("is this animal vaccinated? yes/no: ").strip()
-
-
-    is_vaccinated = vaccinated_input == "yes"
-
-    result = check_adoption_ready(species_input, age_input, is_vaccinated)
-
-    if result == "Ready for adoption":
-        if species_input == "dog":
-            dog_list.append(name)
-        elif species_input == "cat":
-            cat_list.append(name)
-        print(name + ": ready for adoption")
-    elif result == "not ready: needs vaccination":
-        waiting_for_vaccinantion +=1
-        print(name + ":not ready, needs vacciantion" )
-    else:
-        print(name + "+ unsupported species, not added list")
+        print(name + ": unsupported status, not added")
 
     print()
+    print("students allowed to borrow:", allowed_students)
+    print("students blocked for overdue books:", overdue_count)
+    print("students blocked for suspension:", suspended_count)
+    print()
 
-    print("Dog list", dog_list)
-    print("cat lists", cat_list)
-    print("animals waitin for vaccinantion", waiting_for_vaccinantion)
-
+print("kiosk session ended")
+print("total students who successfully borrowed books:", successful_students)
